@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/style/styleGallery.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Landblume</title>
+</head>
+<body>
+    <img id="image"
+         th:src="@{${'/' + category.getName() + '/' + image.getName()}}">
+</body>
+</html>

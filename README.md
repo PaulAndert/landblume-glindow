@@ -15,3 +15,8 @@
 
 ### Setup
 ...
+
+### TODO
+- database aufbauen
+- cert einbinden
+- auf server starten - läuft?

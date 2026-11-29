@@ -1,0 +1,92 @@
+body {
+    font-family: Helvetica, serif;
+    margin: 6px;
+    background-image: url("../misc/back.webp");
+    background-attachment: fixed;
+}
+#top{
+    text-align: center;
+}
+#emblem img{
+    width: 300px;
+    height: 150px;
+}
+#navigation a{
+    color: black;
+    padding: 6px;
+}
+#navigation a:hover{
+    color:darkgreen;
+}
+#laden img{
+    width: 100%;
+    margin-top: 16px;
+    margin-bottom: 16px;
+}
+
+#main {
+    --mar: 10em;
+    margin-left: var(--mar);
+    margin-right: var(--mar);
+    font-size: large;
+    padding-bottom: 20px;
+}
+@media screen and (max-width: 1024px) {
+    #main {
+        --mar: 2em;
+    }
+}
+
+#gliederung{
+    margin-left: 4em;
+}
+#gliederung a{
+    color: black;
+}
+#gliederung :hover{
+    color: darkgreen;
+}
+
+.tabelle{
+    /*margin-left: 5%;*/
+    font-size: 20px;
+    text-align: center;
+}
+.head1{
+    width: 50px;
+}
+.head2{
+    width: 160px;
+}
+#aus{
+    width: 300px;
+    font-style: italic;
+    color: gray;
+}
+
+.tel {
+    margin-left: 4em;
+}
+
+#logos{
+    margin-top: 5px;
+    margin-bottom: 10px;
+    margin-left: 46%;
+}
+#logo img{
+    width: 80px;
+    height: auto;
+    margin: 10px;
+}
+#contact {
+    max-width: 80em;
+}
+#google img{
+    width: 100%;
+    height: auto;
+}
+#bottom{
+    text-align: center;
+    color:grey;
+    padding: 16px;
+}

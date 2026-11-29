@@ -13,7 +13,7 @@ import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
-public class VacationOutputPortAdapter implements VacationOutputPort {
+public class VacationOutputAdapter implements VacationOutputPort {
     private final VacationRepository vacationRepository;
     private final VacationEntityMapper vacationEntityMapper;
 

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="keywords" content="Landblume-glindow, Landblume, Blumen, Floristik">
+    <title>Landblume-glindow.de</title>
+    <link rel="stylesheet" href="/style/styleHome.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+    <link rel="manifest" href="favicon/site.webmanifest">
+    <link rel="mask-icon" href="favicon/safari-pinned-tab.svg" color="#429db7">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="theme-color" content="#ffffff">
+
+</head>
+<body>
+    <div id="top">
+        <div id="emblem">
+            <img src="misc/Logo2.webp" alt="Bild">
+        </div>
+        <div id="navigation">
+            <a href="#gal">Galerie</a>
+            <a href="#zeiten">&Ouml;ffnungszeiten</a>
+            <a href="#contact">Kontakt</a>
+            <a href="#links">Links</a>
+            <a href="#impressum">Impressum</a>
+        </div>
+        <div id="laden">
+            <img src="laden/Ladenfront.webp" alt="Bild">
+        </div>
+    </div>
+    <div id="main">
+        <h2 id="gal">Bildergalerie</h2>
+        <div id="gliederung">
+            <ul th:each="category: ${categories}">
+                <li><a th:href="${'/cat/' + category.getId()}" th:text="${category.getName().substring(0,1).toUpperCase() + category.getName().substring(1)}"></a></li>
+            </ul>
+        </div>
+
+        <div id="zeiten">
+            <h2>&Ouml;ffnungszeiten</h2>
+            <!-- Tabelle hat mehr als ein eintrag -->
+            <div th:if="${times.size() > 1}" class="tel">
+                <table class="tabelle">
+                    <tr>
+                        <th class="head1"></th>
+                        <th class="head2">Normale</th>
+                        <th class="head2">&Ouml;ffnungszeiten</th>
+                    </tr>
+                    <tr>
+                        <th class="head1"></th>
+                        <th class="head2">&Ouml;ffnungszeiten</th>
+                        <th class="head2" th:text="${'vom ' + (times[1].getVon().getDay() + 1) + '.' + (times[1].getVon().getMonth() + 1) + '. bis zum ' + (times[1].getBis().getDay() + 1) + '.' + (times[1].getBis().getMonth() + 1) + '.'}"></th>
+                    </tr>
+                    <tr>
+                        <td>Mo:</td>
+                        <td th:text="${times[0].montag}"></td>
+                        <td th:text="${times[1].montag}"></td>
+                    </tr>
+                    <tr>
+                        <td>Di:</td>
+                        <td th:text="${times[0].dienstag}"></td>
+                        <td th:text="${times[1].dienstag}"></td>
+                    </tr>
+                    <tr>
+                        <td>Mi:</td>
+                        <td th:text="${times[0].mittwoch}"></td>
+                        <td th:text="${times[1].mittwoch}"></td>
+                    </tr>
+                    <tr>
+                        <td>Do:</td>
+                        <td th:text="${times[0].donnerstag}"></td>
+                        <td th:text="${times[1].donnerstag}"></td>
+                    </tr>
+                    <tr>
+                        <td>Fr:</td>
+                        <td th:text="${times[0].freitag}"></td>
+                        <td th:text="${times[1].freitag}"></td>
+                    </tr>
+                    <tr>
+                        <td>Sa:</td>
+                        <td th:text="${times[0].samstag}"></td>
+                        <td th:text="${times[1].samstag}"></td>
+                    </tr>
+                    <tr>
+                        <td>So:</td>
+                        <td th:text="${times[0].sonntag}"></td>
+                        <td th:text="${times[1].sonntag}"></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <!--<td id="aus">Ausnahmen sind unter Absprache möglich</td>-->
+                    </tr>
+                </table>
+            </div>
+
+            <!-- -->
+            <!-- Tabelle hat einen eintrag -->
+            <div th:if="${times.size() == 1}" class="tel">
+                <table class="tabelle">
+                    <tr>
+                        <td>Mo:</td>
+                        <td th:text="${times[0].montag}"></td>
+                    </tr>
+                    <tr>
+                        <td>Di:</td>
+                        <td th:text="${times[0].dienstag}"></td>
+                    </tr>
+                    <tr>
+                        <td>Mi:</td>
+                        <td th:text="${times[0].mittwoch}"></td>
+                    </tr>
+                    <tr>
+                        <td>Do:</td>
+                        <td th:text="${times[0].donnerstag}"></td>
+                    </tr>
+                    <tr>
+                        <td>Fr:</td>
+                        <td th:text="${times[0].freitag}"></td>
+                    </tr>
+                    <tr>
+                        <td>Sa:</td>
+                        <td th:text="${times[0].samstag}"></td>
+                    </tr>
+                    <tr>
+                        <td>So:</td>
+                        <td th:text="${times[0].sonntag}"></td>
+                    </tr>
+                </table>
+            </div>
+            <!-- -->
+            <div th:if="${vacations.size() > 0}">
+                <div th:each="vacation: ${vacations}">
+                    <h2 th:if="${vacation.getTitle() != null}" th:text="${vacation.getTitle()}"></h2>
+                    <p class="tel" th:text="${vacation.getText()}"></p>
+                </div>
+            </div>
+        </div>
+        <div id="contact">
+            <h2>Kontakt</h2>
+            <p class="tel" >Telefon: 03327 5449570</p>
+            <p class="tel" >Email: silvia.andert@web.de</p>
+            <a id="google" href="https://www.google.com/maps/place/Landblume/data=!3m1!4b1!4m2!3m1!1s0x47a8f3201b777511:0x2f18bbabe68abd3e"><img src="misc/lage.webp" alt="Google Maps"></a>
+            <div id="logos">
+                <a id="insta" href="https://www.instagram.com/_landblume_/"><img src="misc/iglogo.webp" alt="Instagram"></a>
+            </div>
+        </div>
+        <div id="links">
+            <h2>Links</h2>
+            <a class="tel" href="https://wirsindwerder.de/mein-werder-295-silvia-andert/?fbclid=IwAR1yHeK9NV6r0btPsWuU0QMXuDJFmxRTSYLOavm86HeingPO-ExzqAH_cyE">Wir sind Werder</a>
+        </div>
+        <div id="impressum">
+            <h2>Impressum</h2>
+            <p class="tel">Inhaberin: Silvia Andert</p>
+            <p class="tel">Anschrift: Dr.-Külz-Str. 18 <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 14542 Werder (Havel)-Glindow</p>
+            <p class="tel">Rechtsform: Einzelunternehmer</p>
+            <p class="tel">E-mail: silvia.andert@web.de</p>
+            <p class="tel">Umsatzsteuer-ID: DE314164401</p>
+            <p class="tel">Telefon: 03327 5449570</p>
+        </div>
+    </div>
+    <div id="bottom">
+        Copyright 2021 | Silvia Andert
+    </div>
+</body>
+</html>
