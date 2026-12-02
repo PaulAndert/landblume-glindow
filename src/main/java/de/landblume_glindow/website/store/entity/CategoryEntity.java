@@ -14,7 +14,7 @@ public class CategoryEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "cat_id", nullable = false, unique = true)
-    private long categoryId;
+    private Long categoryId;
 
     @Column(name = "name")
     private String name;

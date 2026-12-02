@@ -6,6 +6,6 @@ import lombok.Data;
 @Data
 @Builder
 public class Category {
-    private long categoryId;
+    private Long categoryId;
     private String name;
 }

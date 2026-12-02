@@ -9,8 +9,9 @@ import lombok.Data;
 @Data
 @Builder
 public class VacationDto {
-    String title;
-    String description;
-    LocalDate activFrom;
-    LocalDate activUntil;
+    private Long vacationId;
+    private String title;
+    private String description;
+    private LocalDate activFrom;
+    private LocalDate activUntil;
 }

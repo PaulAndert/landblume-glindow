@@ -18,7 +18,8 @@
 
     <div class="image-grid">
         <a th:each="image: ${images}" th:href="${'/image/' + image.getId()}">
-            <img th:src="@{${'/' + category.getName() + '/' + image.getName()}}">
+            <img th:src="@{/uploads/{filename}(filename=${image.filename})}"
+                 th:alt="${image.description}">
         </a>
     </div>
 

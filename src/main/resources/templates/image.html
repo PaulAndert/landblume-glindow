@@ -8,6 +8,7 @@
 </head>
 <body>
     <img id="image"
-         th:src="@{${'/' + category.getName() + '/' + image.getName()}}">
+         th:src="@{/uploads/{filename}(filename=${image.filename})}"
+         th:alt="${image.description}">
 </body>
 </html>

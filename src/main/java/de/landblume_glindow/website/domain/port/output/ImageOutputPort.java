@@ -8,4 +8,6 @@ public interface ImageOutputPort {
     Image loadImageById(Long imageId);
 
     List<Image> loadMatchingImagesByCategoryId(Long categoryId);
+
+    Image saveImage(Image image);
 }

@@ -16,7 +16,7 @@ public class TimeEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "tme_id", nullable = false, unique = true)
-    private long timeId;
+    private Long timeId;
 
     @Column(name = "activ_from")
     private LocalDate activFrom;

@@ -67,3 +67,6 @@ WantedBy=multi-user.target
 ## Run
 - `JAVA_HOME=$(/usr/libexec/java_home -v 21) && mvn -s ~/.m2/settings-private.xml clean install -U`
 - `./mvnw spring-boot:run`
+
+## Env
+- generate API_KEY: `openssl rand -hex 32`

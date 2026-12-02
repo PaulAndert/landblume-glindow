@@ -8,7 +8,7 @@ import java.time.LocalDate;
 @Data
 @Builder
 public class TimeDto {
-    private long timeId;
+    private Long timeId;
     private LocalDate activFrom;
     private LocalDate activUntil;
     private String monday;

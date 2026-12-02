@@ -3,7 +3,7 @@
 
 CREATE TABLE ${schema}.img_image (
     img_id INT GENERATED ALWAYS AS IDENTITY,
-    name TEXT NOT NULL,
+    filename TEXT NOT NULL,
     description TEXT NOT NULL,
     datum DATE NOT NULL,
     cat_id INT NOT NULL,

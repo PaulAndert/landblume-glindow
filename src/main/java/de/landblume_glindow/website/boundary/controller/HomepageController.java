@@ -47,5 +47,4 @@ public class HomepageController {
         model.addAttribute("category", homepageService.loadCategoryById(imageDto.getCategoryId()));
         return "image";
     }
-
 }
