@@ -2,7 +2,6 @@ package de.landblume_glindow.website.store.adapter;
 
 import java.util.List;
 
-import org.mapstruct.factory.Mappers;
 import org.springframework.stereotype.Service;
 
 import de.landblume_glindow.website.domain.model.Vacation;
@@ -18,12 +17,8 @@ public class VacationOutputAdapter implements VacationOutputPort {
     private final VacationEntityMapper vacationEntityMapper;
 
     @Override
-    public List<Vacation> loadActiveVacations() {
-        return vacationRepository
-            .loadActiveVacations()
-            .stream()
-            .map(vacationEntityMapper::toDomain)
-            .toList();
+    public List<Vacation> loadMatchingVacations() {
+        return vacationRepository.loadMatchingVacations().stream().map(vacationEntityMapper::toDomain).toList();
     }
     
 }

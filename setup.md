@@ -63,4 +63,7 @@ WantedBy=multi-user.target
 
 ## Logs
 - Live Logs: `journalctl -u landblume -f``
-- 
+
+## Run
+- `JAVA_HOME=$(/usr/libexec/java_home -v 21) && mvn -s ~/.m2/settings-private.xml clean install -U`
+- `./mvnw spring-boot:run`

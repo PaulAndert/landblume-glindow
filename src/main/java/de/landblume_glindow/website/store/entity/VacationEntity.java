@@ -1,5 +1,6 @@
 package de.landblume_glindow.website.store.entity;
 
+import java.time.LocalDate;
 import java.util.Date;
 
 import jakarta.persistence.Column;
@@ -23,17 +24,17 @@ public class VacationEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "vac_id", nullable = false, unique = true)
-    Long vacationId;
+    private Long vacationId;
 
     @Column(name = "title")
-    String title;
+    private String title;
 
     @Column(name = "description")
-    String description;
+    private String description;
 
     @Column(name = "activ_from")
-    Date activFrom;
+    private LocalDate activFrom;
 
     @Column(name = "activ_until")
-    Date activUntil;
+    private LocalDate activUntil;
 }

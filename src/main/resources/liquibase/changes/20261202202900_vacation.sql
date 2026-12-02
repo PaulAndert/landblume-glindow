@@ -5,9 +5,9 @@ CREATE TABLE ${schema}.vac_vacation (
     vac_id INT GENERATED ALWAYS AS IDENTITY,
     title VARCHAR(100) NOT NULL,
     description TEXT NOT NULL,
-    activ_from DATE,
-    activ_until DATE,
-    CONSTRAINT vac_pk PRIMARY KEY (vac_id)
+    activ_from DATE NOT NULL,
+    activ_until DATE NOT NULL,
+    CONSTRAINT pk_vac_vacation PRIMARY KEY (vac_id)
 );
 
 COMMENT ON TABLE ${schema}.vac_vacation IS 'table for storing vacation entries';

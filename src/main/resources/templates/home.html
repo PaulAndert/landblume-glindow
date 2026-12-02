@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="keywords" content="Landblume-glindow, Landblume, Blumen, Floristik">
     <title>Landblume-glindow.de</title>
-    <link rel="stylesheet" href="/style/styleHome.css">
+    <link rel="stylesheet" th:href="@{/style/styleHome.css}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
@@ -19,7 +19,7 @@
 <body>
     <div id="top">
         <div id="emblem">
-            <img src="misc/Logo2.webp" alt="Bild">
+            <img th:src="@{/misc/Logo2.webp}" alt="Bild">
         </div>
         <div id="navigation">
             <a href="#gal">Galerie</a>
@@ -36,13 +36,13 @@
         <h2 id="gal">Bildergalerie</h2>
         <div id="gliederung">
             <ul th:each="category: ${categories}">
-                <li><a th:href="${'/cat/' + category.getId()}" th:text="${category.getName().substring(0,1).toUpperCase() + category.getName().substring(1)}"></a></li>
+                <li><a th:href="@{/category/{id}(id=${category.id})}" th:text="${category.displayName}"></a></li>
             </ul>
         </div>
 
         <div id="zeiten">
             <h2>&Ouml;ffnungszeiten</h2>
-            <!-- Tabelle hat mehr als ein eintrag -->
+            <!-- Table has more than one entry -->
             <div th:if="${times.size() > 1}" class="tel">
                 <table class="tabelle">
                     <tr>
@@ -57,38 +57,38 @@
                     </tr>
                     <tr>
                         <td>Mo:</td>
-                        <td th:text="${times[0].montag}"></td>
-                        <td th:text="${times[1].montag}"></td>
+                        <td th:text="${times[0].monday}"></td>
+                        <td th:text="${times[1].monday}"></td>
                     </tr>
                     <tr>
                         <td>Di:</td>
-                        <td th:text="${times[0].dienstag}"></td>
-                        <td th:text="${times[1].dienstag}"></td>
+                        <td th:text="${times[0].tuesday}"></td>
+                        <td th:text="${times[1].tuesday}"></td>
                     </tr>
                     <tr>
                         <td>Mi:</td>
-                        <td th:text="${times[0].mittwoch}"></td>
-                        <td th:text="${times[1].mittwoch}"></td>
+                        <td th:text="${times[0].wednesday}"></td>
+                        <td th:text="${times[1].wednesday}"></td>
                     </tr>
                     <tr>
                         <td>Do:</td>
-                        <td th:text="${times[0].donnerstag}"></td>
-                        <td th:text="${times[1].donnerstag}"></td>
+                        <td th:text="${times[0].thursday}"></td>
+                        <td th:text="${times[1].thursday}"></td>
                     </tr>
                     <tr>
                         <td>Fr:</td>
-                        <td th:text="${times[0].freitag}"></td>
-                        <td th:text="${times[1].freitag}"></td>
+                        <td th:text="${times[0].friday}"></td>
+                        <td th:text="${times[1].friday}"></td>
                     </tr>
                     <tr>
                         <td>Sa:</td>
-                        <td th:text="${times[0].samstag}"></td>
-                        <td th:text="${times[1].samstag}"></td>
+                        <td th:text="${times[0].saturday}"></td>
+                        <td th:text="${times[1].saturday}"></td>
                     </tr>
                     <tr>
                         <td>So:</td>
-                        <td th:text="${times[0].sonntag}"></td>
-                        <td th:text="${times[1].sonntag}"></td>
+                        <td th:text="${times[0].sunday}"></td>
+                        <td th:text="${times[1].sunday}"></td>
                     </tr>
                     <tr>
                         <td></td>
@@ -99,36 +99,36 @@
             </div>
 
             <!-- -->
-            <!-- Tabelle hat einen eintrag -->
+            <!-- Table has only one entry -->
             <div th:if="${times.size() == 1}" class="tel">
                 <table class="tabelle">
                     <tr>
                         <td>Mo:</td>
-                        <td th:text="${times[0].montag}"></td>
+                        <td th:text="${times[0].monday}"></td>
                     </tr>
                     <tr>
                         <td>Di:</td>
-                        <td th:text="${times[0].dienstag}"></td>
+                        <td th:text="${times[0].tuesday}"></td>
                     </tr>
                     <tr>
                         <td>Mi:</td>
-                        <td th:text="${times[0].mittwoch}"></td>
+                        <td th:text="${times[0].wednesday}"></td>
                     </tr>
                     <tr>
                         <td>Do:</td>
-                        <td th:text="${times[0].donnerstag}"></td>
+                        <td th:text="${times[0].thursday}"></td>
                     </tr>
                     <tr>
                         <td>Fr:</td>
-                        <td th:text="${times[0].freitag}"></td>
+                        <td th:text="${times[0].friday}"></td>
                     </tr>
                     <tr>
                         <td>Sa:</td>
-                        <td th:text="${times[0].samstag}"></td>
+                        <td th:text="${times[0].saturday}"></td>
                     </tr>
                     <tr>
                         <td>So:</td>
-                        <td th:text="${times[0].sonntag}"></td>
+                        <td th:text="${times[0].sunday}"></td>
                     </tr>
                 </table>
             </div>

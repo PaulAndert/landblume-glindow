@@ -1,12 +1,9 @@
-package de.landblumeglindow.website.boundary.controller;
+package de.landblume_glindow.website.boundary.controller;
 
-import de.landblumeglindow.website.store.entity.ImageEntity;
-import de.landblumeglindow.website.store.entity.TimeEntity;
-import de.landblumeglindow.website.store.entity.VacationEntity;
-import de.landblumeglindow.website.boundary.service.CategoryService;
-import de.landblumeglindow.website.boundary.service.ImageService;
-import de.landblumeglindow.website.boundary.service.TimeService;
-import de.landblumeglindow.website.boundary.service.VacationService;
+import de.landblume_glindow.website.boundary.dto.ImageDto;
+import de.landblume_glindow.website.boundary.dto.TimeDto;
+import de.landblume_glindow.website.boundary.dto.VacationDto;
+import de.landblume_glindow.website.boundary.service.HomepageService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -21,36 +18,33 @@ import java.util.List;
 @RequiredArgsConstructor
 public class HomepageController {
 
-    private final ImageService imageService;
-    private final CategoryService categoryService;
-    private final TimeService timeService;
-    private final VacationService vacationService;
+    private final HomepageService homepageService;
 
     @GetMapping("/")
-    public String doHomepage(Model model) {
-        model.addAttribute("categories", categoryService.loadAll());
-        List<TimeEntity> times = timeService.loadMatchingCurrentDate();
-        List<VacationEntity> vacations = vacationService.loadActiveVacations();
+    public String buildHomepage(Model model) {
+        model.addAttribute("categories", homepageService.loadAllCategories());
+        List<TimeDto> times = homepageService.loadMatchingTimes();
+        List<VacationDto> vacations = homepageService.loadMatchingVacations();
         System.out.println("Times: " + times + "\nVacations: " + vacations);
         model.addAttribute("times", times);
         model.addAttribute("vacations", vacations);
         return "home";
     }
 
-    @GetMapping("/cat/{id}")
-    public String chooseGallery(@PathVariable("id") Long id,
+    @GetMapping("/category/{category_id}")
+    public String buildGalleryPage(@PathVariable("category_id") Long categoryId,
                                 Model model){
-        model.addAttribute("category", categoryService.loadById(id));
-        model.addAttribute("images", imageService.loadAllByCategoryId(id));
+        model.addAttribute("category", homepageService.loadCategoryById(categoryId));
+        model.addAttribute("images", homepageService.loadMatchingImagesByCategoryId(categoryId));
         return "gallery";
     }
 
-    @GetMapping("/img/{id}")
-    public String chooseImage(@PathVariable("id") Long id,
+    @GetMapping("/image/{image_id}")
+    public String buildImagePage(@PathVariable("image_id") Long imageId,
                               Model model){
-        ImageEntity img = imageService.loadbyId(id);
-        model.addAttribute("image", img);
-        model.addAttribute("category", categoryService.loadById(img.getCategoryId()));
+        ImageDto imageDto = homepageService.loadImageById(imageId);
+        model.addAttribute("image", imageDto);
+        model.addAttribute("category", homepageService.loadCategoryById(imageDto.getCategoryId()));
         return "image";
     }
 

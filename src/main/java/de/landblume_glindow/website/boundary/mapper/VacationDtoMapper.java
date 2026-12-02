@@ -7,5 +7,7 @@ import de.landblume_glindow.website.domain.model.Vacation;
 
 @Mapper(componentModel = "spring")
 public interface VacationDtoMapper {
+    Vacation toDomain(VacationDto dto);
+
     VacationDto toDto(Vacation domain);
 }

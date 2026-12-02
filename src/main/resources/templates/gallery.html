@@ -2,7 +2,7 @@
 <html lang="de" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="/style/styleGallery.css">
+    <link rel="stylesheet" th:href="@{/style/styleGallery.css}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Landblume</title>
 </head>
@@ -10,15 +10,14 @@
     <div id="top">
         <div id="emblem">
             <a href="/">
-                <img src="/misc/Logo2.webp" alt="Bild">
+                <img th:src="@{/misc/Logo2.webp}" alt="Bild">
             </a>
         </div>
-        <!-- Capitalize the first char of the string and then add the rest of the string -->
-        <h1 th:text="${category.getName().substring(0,1).toUpperCase() + category.getName().substring(1)}"></h1>
+        <h1 th:text="${category.getDisplayName()}"></h1>
     </div>
 
     <div class="image-grid">
-        <a th:each="image: ${images}" th:href="${'/img/' + image.getId()}">
+        <a th:each="image: ${images}" th:href="${'/image/' + image.getId()}">
             <img th:src="@{${'/' + category.getName() + '/' + image.getName()}}">
         </a>
     </div>

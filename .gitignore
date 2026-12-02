@@ -15,7 +15,11 @@
 
 # Other
 .DS_Store
+.idea
+.mvn
+.vscode
 target/
+*.iml
 
 # ENVs
 .env

@@ -1,3 +1,9 @@
 databaseChangeLog:
   - include:
-      file: liquibase/changes/20260304205000_vacation.sql
+      file: liquibase/changes/20261202202600_category.sql
+  - include:
+      file: liquibase/changes/20261202202700_image.sql
+  - include:
+      file: liquibase/changes/20261202202800_time.sql
+  - include:
+      file: liquibase/changes/20261202202900_vacation.sql
