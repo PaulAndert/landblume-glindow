@@ -3,7 +3,7 @@
 INSERT INTO ${schema}.cat_category (name) VALUES
 ('TODO');
 
-INSERT INTO ${schema}.img_image (name, description, datum, cat_id) VALUES
+INSERT INTO ${schema}.img_image (filename, description, datum, cat_id) VALUES
 ();
 
 INSERT INTO ${schema}.tme_time (activ_from, activ_until, monday, tuesday,

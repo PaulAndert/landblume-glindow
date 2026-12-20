@@ -85,8 +85,15 @@ body {
     width: 100%;
     height: auto;
 }
-#bottom{
-    text-align: center;
-    color:grey;
-    padding: 16px;
+#links a {
+    display: block;
+    margin-bottom: 6px;
+    width: fit-content;
+}
+
+#links a img {
+    height: 1cap;
+    width: auto;
+    vertical-align: baseline;
+    margin-right: 4px;
 }

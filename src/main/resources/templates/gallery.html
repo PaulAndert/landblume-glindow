@@ -3,25 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" th:href="@{/style/styleGallery.css}">
+    <link rel="stylesheet" th:href="@{/style/common.css}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Landblume</title>
 </head>
 <body>
-    <div id="top">
-        <div id="emblem">
-            <a href="/">
-                <img th:src="@{/misc/Logo2.webp}" alt="Bild">
-            </a>
-        </div>
-        <h1 th:text="${category.getDisplayName()}"></h1>
-    </div>
-
-    <div class="image-grid">
-        <a th:each="image: ${images}" th:href="${'/image/' + image.getId()}">
-            <img th:src="@{/uploads/{filename}(filename=${image.filename})}"
-                 th:alt="${image.description}">
+<div id="top">
+    <div id="emblem">
+        <a th:href="@{/}">
+            <img th:src="@{/misc/Logo2.webp}" alt="Bild">
         </a>
     </div>
+    <h1 th:text="${category.getDisplayName()}"></h1>
+</div>
 
+<div class="image-grid">
+    <a th:each="image: ${images}" th:href="@{/image/{id}(id=${image.getImageId()})}">
+        <img th:src="@{/uploads/{filename}(filename=${image.getFilename()})}"
+             th:alt="${image.getDescription()}">
+    </a>
+</div>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
 </body>
 </html>

@@ -2,13 +2,21 @@
 <html lang="de" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="/style/styleGallery.css">
+    <link rel="stylesheet" th:href="@{/style/styleImage.css}">
+    <link rel="stylesheet" th:href="@{/style/common.css}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Landblume</title>
 </head>
 <body>
+<a id="back" th:href="@{/category/{id}(id=${category.getCategoryId()})}">
+    Zurück zur Galerie
+</a>
+
+<div id="image-container">
     <img id="image"
-         th:src="@{/uploads/{filename}(filename=${image.filename})}"
-         th:alt="${image.description}">
+         th:src="@{/uploads/{filename}(filename=${image.getFilename()})}"
+         th:alt="${image.getDescription()}">
+</div>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
 </body>
 </html>

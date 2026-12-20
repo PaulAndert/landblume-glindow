@@ -47,4 +47,9 @@ public class HomepageController {
         model.addAttribute("category", homepageService.loadCategoryById(imageDto.getCategoryId()));
         return "image";
     }
+
+    @GetMapping("/datenschutz")
+    public String datenschutz() {
+        return "datenschutz";
+    }
 }

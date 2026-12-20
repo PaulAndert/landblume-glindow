@@ -1,0 +1,34 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-image: url("../misc/back.webp");
+    background-attachment: fixed;
+}
+
+#back {
+    flex-shrink: 0;
+    padding: 15px;
+    text-align: center;
+}
+
+#image-container {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}

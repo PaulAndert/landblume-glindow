@@ -13,10 +13,6 @@
 ### Installation
 ...
 
-### Setup
-...
-
 ### TODO
-- database aufbauen
-- cert einbinden
-- auf server starten - läuft?
+- Whitelabel Error Page -> backup page?
+- Links via Icons + whatsapp chat? ... 

@@ -13,7 +13,7 @@ CREATE TABLE ${schema}.img_image (
 
 COMMENT ON TABLE ${schema}.img_image IS 'table for storing additional image data';
 COMMENT ON COLUMN ${schema}.img_image.img_id IS 'primary key of the table';
-COMMENT ON COLUMN ${schema}.img_image.name IS 'name of this entry';
+COMMENT ON COLUMN ${schema}.img_image.filename IS 'name of this entry';
 COMMENT ON COLUMN ${schema}.img_image.description IS 'more elaborate description of this entry';
 COMMENT ON COLUMN ${schema}.img_image.datum IS 'creation date of this entry';
 COMMENT ON COLUMN ${schema}.img_image.cat_id IS 'id of connected category';

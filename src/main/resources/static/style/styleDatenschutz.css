@@ -1,0 +1,101 @@
+
+body {
+    font-family: Helvetica, sans-serif;
+    margin: 6px;
+    background-image: url("../misc/back.webp");
+    background-attachment: fixed;
+}
+
+#top {
+    text-align: center;
+}
+
+#emblem img {
+    width: 300px;
+    height: 150px;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+#navigation {
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+#navigation a {
+    color: black;
+    padding: 6px;
+}
+
+#navigation a:hover {
+    color: darkgreen;
+}
+
+#main {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+    font-size: large;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+}
+
+#main h1 {
+    margin-top: 0;
+    margin-bottom: 30px;
+}
+
+#main h2 {
+    margin-top: 32px;
+    margin-bottom: 12px;
+}
+
+#main p {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+#main ul {
+    padding-left: 2em;
+}
+
+#main li {
+    margin-bottom: 4px;
+}
+
+#main a {
+    color: black;
+}
+
+#main a:hover {
+    color: darkgreen;
+}
+
+#bottom {
+    text-align: center;
+    color: #595959;
+    padding: 16px;
+    line-height: 1.8;
+}
+
+#bottom a {
+    color: #595959;
+}
+
+#bottom a:hover {
+    color: darkgreen;
+}
+
+@media screen and (max-width: 1024px) {
+    #main {
+        margin: 20px 2em;
+        padding: 0;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    #main {
+        margin: 20px 1em;
+        font-size: medium;
+    }
+}
