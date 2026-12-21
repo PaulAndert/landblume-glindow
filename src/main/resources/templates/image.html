@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="de" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
+    <th:block th:replace="~{fragments/commonHead :: commonHead(${(#strings.isEmpty(image.getDescription()) ? category.getDisplayName() : image.getDescription()) + ' | Landblume Glindow'}, ${#strings.isEmpty(image.getDescription()) ? 'Bild aus der Galerie ' + category.getDisplayName() + ' von Landblume Glindow.' : image.getDescription()})}"></th:block>
     <link rel="stylesheet" th:href="@{/style/styleImage.css}">
-    <link rel="stylesheet" th:href="@{/style/common.css}">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Landblume</title>
 </head>
 <body>
-<a id="back" th:href="@{/category/{id}(id=${category.getCategoryId()})}">
-    Zurück zur Galerie
-</a>
+<header th:replace="~{fragments/header :: compactHeader(
+    @{/category/{id}(id=${category.getCategoryId()})},
+    'Zurück zur Galerie'
+)}"></header>
 
-<div id="image-container">
-    <img id="image"
+<main class="image-container">
+    <img class="detail-image"
          th:src="@{/uploads/{filename}(filename=${image.getFilename()})}"
-         th:alt="${image.getDescription()}">
-</div>
+         th:alt="${#strings.isEmpty(image.getDescription()) ? 'Bild aus der Galerie ' + category.getDisplayName() : image.getDescription()}">
+</main>
 <footer th:replace="~{fragments/footer :: footer}"></footer>
 </body>
 </html>

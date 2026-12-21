@@ -23,25 +23,20 @@ public class HomepageController {
     @GetMapping("/")
     public String buildHomepage(Model model) {
         model.addAttribute("categories", homepageService.loadAllCategories());
-        List<TimeDto> times = homepageService.loadMatchingTimes();
-        List<VacationDto> vacations = homepageService.loadMatchingVacations();
-        System.out.println("Times: " + times + "\nVacations: " + vacations);
-        model.addAttribute("times", times);
-        model.addAttribute("vacations", vacations);
+        model.addAttribute("opening_times", homepageService.loadMatchingTimes());
+        model.addAttribute("vacations", homepageService.loadMatchingVacations());
         return "home";
     }
 
     @GetMapping("/category/{category_id}")
-    public String buildGalleryPage(@PathVariable("category_id") Long categoryId,
-                                Model model){
+    public String buildGalleryPage(@PathVariable("category_id") Long categoryId, Model model){
         model.addAttribute("category", homepageService.loadCategoryById(categoryId));
         model.addAttribute("images", homepageService.loadMatchingImagesByCategoryId(categoryId));
         return "gallery";
     }
 
     @GetMapping("/image/{image_id}")
-    public String buildImagePage(@PathVariable("image_id") Long imageId,
-                              Model model){
+    public String buildImagePage(@PathVariable("image_id") Long imageId, Model model){
         ImageDto imageDto = homepageService.loadImageById(imageId);
         model.addAttribute("image", imageDto);
         model.addAttribute("category", homepageService.loadCategoryById(imageDto.getCategoryId()));

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:fragment="commonHead(pageTitle, pageDescription)">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title th:text="${pageTitle}">Landblume Glindow</title>
+        <meta name="description" th:content="${pageDescription}">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="stylesheet" th:href="@{/style/common.css}">
+
+        <link rel="icon" type="image/x-icon" th:href="@{/assets/favicon/favicon.ico}">
+        <link rel="icon" type="image/png" sizes="32x32" th:href="@{/assets/favicon/favicon-32x32.png}">
+        <link rel="icon" type="image/png" sizes="16x16" th:href="@{/assets/favicon/favicon-16x16.png}">
+        <link rel="apple-touch-icon" sizes="180x180" th:href="@{/assets/favicon/apple-touch-icon.png}">
+        <link rel="manifest" th:href="@{/assets/favicon/site.webmanifest}">
+    </th:block>
+</head>
+</html>

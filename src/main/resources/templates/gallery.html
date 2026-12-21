@@ -1,29 +1,24 @@
 <!DOCTYPE html>
 <html lang="de" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
+    <th:block th:replace="~{fragments/commonHead :: commonHead(${category.getDisplayName() + ' | Landblume Glindow'}, ${'Bildergalerie: ' + category.getDisplayName() + ' – Floristik von Landblume in Glindow.'})}"></th:block>
     <link rel="stylesheet" th:href="@{/style/styleGallery.css}">
-    <link rel="stylesheet" th:href="@{/style/common.css}">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Landblume</title>
 </head>
 <body>
-<div id="top">
-    <div id="emblem">
-        <a th:href="@{/}">
-            <img th:src="@{/misc/Logo2.webp}" alt="Bild">
-        </a>
-    </div>
-    <h1 th:text="${category.getDisplayName()}"></h1>
-</div>
+<header th:replace="~{fragments/header :: siteHeader(
+    ${category.getDisplayName()},
+    @{/},
+    'Zurück zur Startseite'
+)}"></header>
 
-<div class="image-grid">
-    <a th:each="image: ${images}" th:href="@{/image/{id}(id=${image.getImageId()})}">
+<main class="image-grid">
+    <a th:each="image : ${images}"
+       th:href="@{/image/{id}(id=${image.getImageId()})}">
         <img th:src="@{/uploads/{filename}(filename=${image.getFilename()})}"
-             th:alt="${image.getDescription()}">
+             th:alt="${#strings.isEmpty(image.getDescription()) ? 'Bild aus der Galerie ' + category.getDisplayName() : image.getDescription()}"
+             loading="lazy" decoding="async">
     </a>
-</div>
-
+</main>
 <footer th:replace="~{fragments/footer :: footer}"></footer>
 </body>
 </html>

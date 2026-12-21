@@ -1,205 +1,170 @@
 <!DOCTYPE html>
 <html lang="de" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <meta name="keywords" content="Landblume-glindow, Landblume, Blumen, Floristik">
-    <title>Landblume-glindow.de</title>
+    <th:block th:replace="~{fragments/commonHead :: commonHead('Landblume Glindow – Blumenladen &amp; Floristik in Werder (Havel)', 'Landblume in Glindow: Floristik, Bildergalerie, aktuelle Öffnungszeiten, Kontakt und Anfahrt zu Ihrem Blumenladen in Werder (Havel).')}"></th:block>
     <link rel="stylesheet" th:href="@{/style/styleHome.css}">
     <link rel="stylesheet" th:href="@{/style/common.css}">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <link rel="apple-touch-icon" sizes="180x180" th:href="@{/favicon/apple-touch-icon.png}">
-    <link rel="icon" type="image/png" sizes="32x32" th:href="@{/favicon/favicon-32x32.png}">
-    <link rel="icon" type="image/png" sizes="16x16" th:href="@{/favicon/favicon-16x16.png}">
-    <link rel="manifest" th:href="@{/favicon/site.webmanifest}">
-    <link rel="mask-icon" th:href="@{/favicon/safari-pinned-tab.svg}" color="#429db7">
-    <meta name="msapplication-TileColor" content="#da532c">
-    <meta name="theme-color" content="#ffffff">
-
+    <link rel="canonical" href="https://landblume-glindow.de/">
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Florist",
+            "name": "Landblume",
+            "url": "https://landblume-glindow.de/",
+            "telephone": "+49 3327 5449570",
+            "email": "silvia.andert@web.de",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Dr.-Külz-Str. 18",
+                "postalCode": "14542",
+                "addressLocality": "Werder (Havel)",
+                "addressRegion": "Brandenburg",
+                "addressCountry": "DE"
+            },
+            "sameAs": ["https://www.instagram.com/_landblume_/"]
+        }
+    </script>
 </head>
 <body>
-<div id="top">
-    <div id="emblem">
-        <img th:src="@{/misc/Logo2.webp}" alt="Bild">
-    </div>
-    <div id="navigation">
-        <a href="#gal">Galerie</a>
-        <a href="#zeiten">&Ouml;ffnungszeiten</a>
+<header class="site-header">
+    <a class="brand" th:href="@{/}">
+        <img th:src="@{/assets/emblem/emblem.webp}" alt="Landblume – Startseite" width="300" height="150">
+    </a>
+    <nav class="site-navigation" aria-label="Hauptnavigation">
+        <a href="#gallery">Galerie</a>
+        <a href="#opening-times">Öffnungszeiten</a>
         <a href="#contact">Kontakt</a>
-        <a href="#links">Links</a>
+        <a href="#external-links">Links</a>
         <a href="#impressum">Impressum</a>
-    </div>
-    <div id="laden">
-        <img th:src="@{/laden/Ladenfront.webp}" alt="Bild">
-    </div>
-</div>
-<div id="main">
-    <h2 id="gal">Bildergalerie</h2>
-    <div id="gliederung">
-        <ul th:each="category: ${categories}">
-            <li><a th:href="@{/category/{id}(id=${category.getCategoryId()})}" th:text="${category.getDisplayName()}"></a></li>
+    </nav>
+    <img class="storefront" th:src="@{/assets/storefront.webp}"
+         alt="Ladenfront von Landblume in Glindow">
+</header>
+
+<main id="main-content">
+    <h1>Landblume – Ihr Blumenladen in Glindow</h1>
+    <p class="section-indent">Entdecken Sie unsere Floristik in Werder (Havel), Ortsteil Glindow.
+        Hier finden Sie unsere Bildergalerie, aktuelle Öffnungszeiten und Kontaktinformationen.</p>
+
+    <section id="gallery">
+        <h2>Bildergalerie</h2>
+        <ul class="category-list">
+            <li th:each="category : ${categories}">
+                <a th:href="@{/category/{id}(id=${category.getCategoryId()})}"
+                   th:text="${category.getDisplayName()}"></a>
+            </li>
         </ul>
-    </div>
+    </section>
 
-    <div id="zeiten">
-        <h2>&Ouml;ffnungszeiten</h2>
-        <!-- Table has more than one entry -->
-        <div th:if="${times.size() > 1}" class="tel">
-            <table class="tabelle">
+    <section id="opening-times">
+        <h2>Öffnungszeiten</h2>
+        <div class="section-indent table-wrapper" th:if="${opening_times.size() > 0}">
+            <table class="opening-hours">
+                <thead th:if="${opening_times.size() > 1}">
                 <tr>
-                    <th class="head1"></th>
-                    <th class="head2">Normale</th>
-                    <th class="head2">&Ouml;ffnungszeiten</th>
+                    <th scope="col">Tag</th>
+                    <th scope="col">Normale<br>Öffnungszeiten</th>
+                    <th scope="col">
+                        Sonderöffnungszeiten<br>
+                        <span th:text="${'vom ' + opening_times[1].getActivFrom().getDayOfMonth()
+                                     + '.' + opening_times[1].getActivFrom().getMonthValue()
+                                     + '. bis zum ' + opening_times[1].getActivUntil().getDayOfMonth()
+                                     + '.' + opening_times[1].getActivUntil().getMonthValue() + '.'}"></span>
+                    </th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <th scope="row">Mo:</th>
+                    <td th:text="${opening_times[0].getMonday()}"></td>
+                    <td th:if="${opening_times.size() > 1}"
+                        th:text="${opening_times[1].getMonday()}"></td>
                 </tr>
                 <tr>
-                    <th class="head1"></th>
-                    <th class="head2">&Ouml;ffnungszeiten</th>
-                    <th class="head2" th:text="${'vom ' + (times[1].getActivFrom().getDayOfMonth()) + '.' + (times[1].getActivFrom().getMonthValue()) + '. bis zum ' + (times[1].getActivUntil().getDayOfMonth()) + '.' + (times[1].getActivUntil().getMonthValue()) + '.'}"></th>
+                    <th scope="row">Di:</th>
+                    <td th:text="${opening_times[0].getTuesday()}"></td>
+                    <td th:if="${opening_times.size() > 1}"
+                        th:text="${opening_times[1].getTuesday()}"></td>
                 </tr>
                 <tr>
-                    <td>Mo:</td>
-                    <td th:text="${times[0].getMonday()}"></td>
-                    <td th:text="${times[1].getMonday()}"></td>
+                    <th scope="row">Mi:</th>
+                    <td th:text="${opening_times[0].getWednesday()}"></td>
+                    <td th:if="${opening_times.size() > 1}"
+                        th:text="${opening_times[1].getWednesday()}"></td>
                 </tr>
                 <tr>
-                    <td>Di:</td>
-                    <td th:text="${times[0].getTuesday()}"></td>
-                    <td th:text="${times[1].getTuesday()}"></td>
+                    <th scope="row">Do:</th>
+                    <td th:text="${opening_times[0].getThursday()}"></td>
+                    <td th:if="${opening_times.size() > 1}"
+                        th:text="${opening_times[1].getThursday()}"></td>
                 </tr>
                 <tr>
-                    <td>Mi:</td>
-                    <td th:text="${times[0].getWednesday()}"></td>
-                    <td th:text="${times[1].getWednesday()}"></td>
+                    <th scope="row">Fr:</th>
+                    <td th:text="${opening_times[0].getFriday()}"></td>
+                    <td th:if="${opening_times.size() > 1}"
+                        th:text="${opening_times[1].getFriday()}"></td>
                 </tr>
                 <tr>
-                    <td>Do:</td>
-                    <td th:text="${times[0].getThursday()}"></td>
-                    <td th:text="${times[1].getThursday()}"></td>
+                    <th scope="row">Sa:</th>
+                    <td th:text="${opening_times[0].getSaturday()}"></td>
+                    <td th:if="${opening_times.size() > 1}"
+                        th:text="${opening_times[1].getSaturday()}"></td>
                 </tr>
                 <tr>
-                    <td>Fr:</td>
-                    <td th:text="${times[0].getFriday()}"></td>
-                    <td th:text="${times[1].getFriday()}"></td>
+                    <th scope="row">So:</th>
+                    <td th:text="${opening_times[0].getSunday()}"></td>
+                    <td th:if="${opening_times.size() > 1}"
+                        th:text="${opening_times[1].getSunday()}"></td>
                 </tr>
-                <tr>
-                    <td>Sa:</td>
-                    <td th:text="${times[0].getSaturday()}"></td>
-                    <td th:text="${times[1].getSaturday()}"></td>
-                </tr>
-                <tr>
-                    <td>So:</td>
-                    <td th:text="${times[0].getSunday()}"></td>
-                    <td th:text="${times[1].getSunday()}"></td>
-                </tr>
-                <tr>
-                    <td></td>
-                    <td></td>
-                    <!--<td id="aus">Ausnahmen sind unter Absprache möglich</td>-->
-                </tr>
+                </tbody>
             </table>
         </div>
 
-        <!-- -->
-        <!-- Table has only one entry -->
-        <div th:if="${times.size() == 1}" class="tel">
-            <table class="tabelle">
-                <tr>
-                    <td>Mo:</td>
-                    <td th:text="${times[0].getMonday()}"></td>
-                </tr>
-                <tr>
-                    <td>Di:</td>
-                    <td th:text="${times[0].getTuesday()}"></td>
-                </tr>
-                <tr>
-                    <td>Mi:</td>
-                    <td th:text="${times[0].getWednesday()}"></td>
-                </tr>
-                <tr>
-                    <td>Do:</td>
-                    <td th:text="${times[0].getThursday()}"></td>
-                </tr>
-                <tr>
-                    <td>Fr:</td>
-                    <td th:text="${times[0].getFriday()}"></td>
-                </tr>
-                <tr>
-                    <td>Sa:</td>
-                    <td th:text="${times[0].getSaturday()}"></td>
-                </tr>
-                <tr>
-                    <td>So:</td>
-                    <td th:text="${times[0].getSunday()}"></td>
-                </tr>
-            </table>
+        <div th:each="vacation : ${vacations}">
+            <h3 th:if="${vacation.getTitle() != null}" th:text="${vacation.getTitle()}"></h3>
+            <p class="section-indent" th:text="${vacation.getDescription()}"></p>
         </div>
-        <!-- -->
-        <div th:if="${vacations.size() > 0}">
-            <div th:each="vacation: ${vacations}">
-                <h2 th:if="${vacation.getTitle() != null}" th:text="${vacation.getTitle()}"></h2>
-                <p class="tel" th:text="${vacation.getDescription()}"></p>
-            </div>
-        </div>
-    </div>
-    <div id="contact">
+    </section>
+
+    <section id="contact">
         <h2>Kontakt</h2>
-        <p class="tel" >Telefon: 03327 5449570</p>
-        <p class="tel" >Email: silvia.andert@web.de</p>
-        <a id="google" href="https://www.google.com/maps/place/Landblume/data=!3m1!4b1!4m2!3m1!1s0x47a8f3201b777511:0x2f18bbabe68abd3e">
-            <img th:src="@{/misc/lage.webp}" alt="Google Maps">
+        <div class="section-indent contact-details">
+            <p>Telefon: <a href="tel:+4933275449570">03327 5449570</a></p>
+            <p>E-Mail: <a href="mailto:silvia.andert@web.de">silvia.andert@web.de</a></p>
+            <address>Dr.-Külz-Str. 18<br>14542 Werder (Havel), OT Glindow</address>
+        </div>
+        <a class="map-link" href="https://www.google.com/maps/place/Landblume/data=!3m1!4b1!4m2!3m1!1s0x47a8f3201b777511:0x2f18bbabe68abd3e"
+           target="_blank" rel="noopener noreferrer">
+            <img th:src="@{/assets/extern/map.webp}"
+                 alt="Lage von Landblume – in Google Maps öffnen" loading="lazy">
         </a>
-<!--            <div id="logos">-->
-<!--                <a id="insta" href="https://www.instagram.com/_landblume_/">-->
-<!--                    <img th:src="@{/misc/iglogo.webp}" alt="Instagram">-->
-<!--                </a>-->
-<!--            </div>-->
-    </div>
-    <div id="links">
-        <h2>Links</h2>
-        <a class="tel"
-           href="https://www.instagram.com/_landblume_/"
-           target="_blank"
-           rel="noopener noreferrer">
-            <img th:src="@{/misc/iglogo.webp}" alt="">Instagram
-        </a>
-        <a class="tel"
-           href="https://wirsindwerder.de/mein-werder-295-silvia-andert"
-           target="_blank"
-           rel="noopener noreferrer">
-            Wir sind Werder
-        </a>
-    </div>
-<!--        <div id="impressum">-->
-<!--            <h2>Impressum</h2>-->
-<!--            <p class="tel">Inhaberin: Silvia Andert</p>-->
-<!--            <p class="tel">Anschrift: Dr.-Külz-Str. 18 <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 14542 Werder (Havel)-Glindow</p>-->
-<!--            <p class="tel">Rechtsform: Einzelunternehmer</p>-->
-<!--            <p class="tel">E-mail: silvia.andert@web.de</p>-->
-<!--            <p class="tel">Umsatzsteuer-ID: DE314164401</p>-->
-<!--            <p class="tel">Telefon: 03327 5449570</p>-->
-<!--        </div>-->
-    <div id="impressum">
+    </section>
+
+    <section id="external-links">
+        <h2>Externe Links</h2>
+        <div class="section-indent external-links">
+            <a href="https://www.instagram.com/_landblume_/" target="_blank" rel="noopener noreferrer"><img
+                    th:src="@{/assets/extern/instagram_logo.webp}" alt="">Instagram</a>
+            <a href="https://wirsindwerder.de/mein-werder-295-silvia-andert"
+               target="_blank" rel="noopener noreferrer">Wir sind Werder</a>
+        </div>
+    </section>
+
+    <section id="impressum">
         <h2>Impressum</h2>
-        <p class="tel">
-            Landblume<br>
-            Inhaberin: Silvia Andert<br>
-            Rechtsform: Einzelunternehmen
-        </p>
-        <p class="tel">
-            Dr.-Külz-Str. 18<br>
-            14542 Werder (Havel), OT Glindow<br>
-            Deutschland
-        </p>
-        <p class="tel">
-            Telefon: 03327 5449570<br>
-            E-Mail: silvia.andert@web.de
-        </p>
-        <p class="tel">
-            Umsatzsteuer-Identifikationsnummer
-            gemäß § 27a UStG: DE314164401
-        </p>
-    </div>
-</div>
+        <div class="section-indent">
+            <p>Landblume<br>
+                Inhaberin: Silvia Andert<br>
+                Rechtsform: Einzelunternehmen</p>
+            <p>Dr.-Külz-Str. 18<br>
+                14542 Werder (Havel), OT Glindow<br>
+                Deutschland</p>
+            <p>Telefon: <a href="tel:+4933275449570">03327 5449570</a><br>
+                E-Mail: <a href="mailto:silvia.andert@web.de">silvia.andert@web.de</a></p>
+            <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: DE314164401</p>
+        </div>
+    </section>
+</main>
 <footer th:replace="~{fragments/footer :: footer}"></footer>
 </body>
 </html>

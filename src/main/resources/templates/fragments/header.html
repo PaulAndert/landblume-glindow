@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<header class="site-header"
+        th:fragment="siteHeader(pageTitle, backUrl, backLabel)">
+
+    <a class="header-back-link"
+       th:if="${backUrl != null}"
+       th:href="${backUrl}">
+        ← <span th:text="${backLabel}"></span>
+    </a>
+
+    <a class="brand" th:href="@{/}">
+        <img th:src="@{/image/emblem/emblem.webp}"
+             alt="Landblume – Startseite"
+             width="300"
+             height="150">
+    </a>
+
+    <h1 th:if="${pageTitle != null}"
+        th:text="${pageTitle}">
+    </h1>
+
+</header>
+
+<header class="compact-header"
+        th:fragment="compactHeader(backUrl, backLabel)">
+
+    <a class="back-link" th:href="${backUrl}">
+        ← <span th:text="${backLabel}"></span>
+    </a>
+
+    <a class="compact-brand" th:href="@{/}">
+        <img th:src="@{/image/favicon/apple-touch-icon.png}"
+             alt="Landblume – Startseite">
+    </a>
+
+</header>
+
+</body>
+</html>
