@@ -3,6 +3,7 @@
 <head>
     <th:block th:replace="~{fragments/commonHead :: commonHead(${category.getDisplayName() + ' | Landblume Glindow'}, ${'Bildergalerie: ' + category.getDisplayName() + ' – Floristik von Landblume in Glindow.'})}"></th:block>
     <link rel="stylesheet" th:href="@{/style/styleGallery.css}">
+    <link rel="stylesheet" th:href="@{/style/common.css}">
 </head>
 <body>
 <header th:replace="~{fragments/header :: siteHeader(

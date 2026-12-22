@@ -18,7 +18,7 @@ public class CategoryOutputAdapter implements CategoryOutputPort {
 
     @Override
     public List<Category> loadAllCategories() {
-        return categoryRepository.findAll().stream().map(categoryEntityMapper::toDomain).toList();
+        return categoryRepository.findAllByOrderByNameAsc().stream().map(categoryEntityMapper::toDomain).toList();
     }
 
     @Override

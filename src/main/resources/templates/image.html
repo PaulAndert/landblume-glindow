@@ -3,6 +3,7 @@
 <head>
     <th:block th:replace="~{fragments/commonHead :: commonHead(${(#strings.isEmpty(image.getDescription()) ? category.getDisplayName() : image.getDescription()) + ' | Landblume Glindow'}, ${#strings.isEmpty(image.getDescription()) ? 'Bild aus der Galerie ' + category.getDisplayName() + ' von Landblume Glindow.' : image.getDescription()})}"></th:block>
     <link rel="stylesheet" th:href="@{/style/styleImage.css}">
+    <link rel="stylesheet" th:href="@{/style/common.css}">
 </head>
 <body>
 <header th:replace="~{fragments/header :: compactHeader(

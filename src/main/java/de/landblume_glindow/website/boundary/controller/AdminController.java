@@ -22,7 +22,7 @@ public class AdminController {
         return adminService.loadCategories();
     }
 
-    @PostMapping(value = "/category", consumes = MediaType.APPLICATION_JSON_VALUE)
+    @PostMapping("/category")
     @ResponseStatus(HttpStatus.CREATED)
     public void saveCategory(@RequestParam("name") String name) {
         adminService.saveCategory(name);
