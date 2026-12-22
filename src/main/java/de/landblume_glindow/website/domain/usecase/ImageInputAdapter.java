@@ -1,5 +1,6 @@
 package de.landblume_glindow.website.domain.usecase;
 
+import de.landblume_glindow.website.domain.model.AdminResponse;
 import de.landblume_glindow.website.domain.model.Image;
 import de.landblume_glindow.website.domain.port.input.ImageInputPort;
 import de.landblume_glindow.website.domain.port.output.ImageOutputPort;
@@ -36,17 +37,26 @@ public class ImageInputAdapter implements ImageInputPort {
 
     @Override
     @Transactional
-    public void uploadImage(MultipartFile image, Long categoryId, String description) {
+    public AdminResponse uploadImage(MultipartFile image, Long categoryId, String description) {
         if (image == null || image.isEmpty()) {
-            throw new IllegalArgumentException("Image must not be empty");
+            return AdminResponse.builder()
+                    .success(false)
+                    .message("Bildinhalt darf nicht leer sein.")
+                    .build();
         }
 
         String extension = switch (Objects.toString(image.getContentType(), "")) {
             case "image/png" -> ".png";
             case "image/jpeg" -> ".jpg";
             case "image/webp" -> ".webp";
-            default -> throw new IllegalArgumentException("Unsupported image format");
+            default -> null;
         };
+        if (extension == null) {
+            return AdminResponse.builder()
+                    .success(false)
+                    .message("Bildformat " + image.getContentType() + " wird nicht unterstützt.")
+                    .build();
+        }
 
         String filename = UUID.randomUUID() + extension;
         Path directory = Path.of(imageStoragePath).toAbsolutePath().normalize();
@@ -56,7 +66,10 @@ public class ImageInputAdapter implements ImageInputPort {
             Files.createDirectories(directory);
             image.transferTo(filePath);
         } catch (IOException e) {
-            throw new UncheckedIOException("Could not save image", e);
+            return AdminResponse.builder()
+                    .success(false)
+                    .message("Bild konnte nicht gespeichert werden.")
+                    .build();
         }
 
         imageOutputPort.saveImage(Image.builder()
@@ -65,5 +78,10 @@ public class ImageInputAdapter implements ImageInputPort {
                 .datum(LocalDate.now())
                 .categoryId(categoryId)
                 .build());
+
+        return AdminResponse.builder()
+                .success(true)
+                .message("Bild wurde erfolgreich gespeichert.")
+                .build();
     }
 }

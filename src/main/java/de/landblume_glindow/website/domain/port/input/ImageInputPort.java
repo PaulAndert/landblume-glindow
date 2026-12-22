@@ -1,5 +1,6 @@
 package de.landblume_glindow.website.domain.port.input;
 
+import de.landblume_glindow.website.domain.model.AdminResponse;
 import de.landblume_glindow.website.domain.model.Image;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -10,5 +11,5 @@ public interface ImageInputPort {
 
     List<Image> loadMatchingImagesByCategoryId(Long categoryId);
 
-    void uploadImage(MultipartFile image, Long categoryId, String description);
+    AdminResponse uploadImage(MultipartFile image, Long categoryId, String description);
 }

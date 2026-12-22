@@ -20,4 +20,9 @@ public class VacationOutputAdapter implements VacationOutputPort {
     public List<Vacation> loadMatchingVacations() {
         return vacationRepository.loadMatchingVacations().stream().map(vacationEntityMapper::toDomain).toList();
     }
+
+    @Override
+    public void saveVacation(Vacation vacation) {
+        vacationRepository.save(vacationEntityMapper.toEntity(vacation));
+    }
 }
